@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Templates de CS — Nimbulus · v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF6EE;
+  --paper: #FFFCF5;
+  --ink: #1a1a1a;
+  --ink2: #4a4a4a;
+  --ink3: #888;
+  --line: #e8dfcc;
+  --brass: #b8923b;
+  --brass-dk: #8a6d2c;
+  --sea: #2c5f6f;
+  --sea-dk: #1d4351;
+  --amber: #d97706;
+  --coral: #c8483e;
+  --royal: #3d4e8f;
+  --green: #4a7c3a;
+  --rule: rgba(26,26,26,.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+  padding: 60px 40px 120px;
+}
+.wrap { max-width: 880px; margin: 0 auto; }
+
+/* Header */
+.hd { border-bottom: 2px solid var(--ink); padding-bottom: 24px; margin-bottom: 48px; }
+.hd-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--ink3); margin-bottom: 12px; display: flex; gap: 24px; }
+.hd-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.hd-meta b { color: var(--brass-dk); font-weight: 500; }
+.hd h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 12px; }
+.hd .sub { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: 20px; color: var(--ink2); }
+
+/* Section */
+.sec { margin-bottom: 56px; }
+.sec-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.4px; color: var(--brass); text-transform: uppercase; margin-bottom: 8px; }
+.sec h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 18px; }
+.sec h2 + p { font-size: 16px; color: var(--ink2); margin-bottom: 24px; max-width: 700px; }
+
+/* Princípios */
+.princ { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.princ-card { background: var(--paper); border: 1px solid var(--line); padding: 20px 22px; }
+.princ-card .n { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--brass); margin-bottom: 6px; }
+.princ-card .t { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; margin-bottom: 6px; }
+.princ-card .d { font-size: 14px; color: var(--ink2); line-height: 1.5; }
+
+/* Estado bloco */
+.estado { background: var(--paper); border: 1px solid var(--line); margin-bottom: 36px; }
+.estado-h { padding: 20px 26px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; }
+.estado-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; padding: 4px 10px; text-transform: uppercase; color: #fff; font-weight: 500; }
+.tag-atencao { background: var(--amber); }
+.tag-critico { background: var(--coral); }
+.tag-churn { background: #555; }
+.tag-bom { background: var(--green); }
+.tag-onboard { background: var(--royal); }
+.estado-h h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 24px; flex: 1; }
+.estado-h .ritmo { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); text-transform: uppercase; letter-spacing: 1px; }
+.estado-body { padding: 24px 26px 26px; }
+.estado-obj { background: rgba(184,146,59,.07); border-left: 3px solid var(--brass); padding: 12px 16px; margin-bottom: 24px; font-size: 14px; color: var(--ink2); }
+.estado-obj b { color: var(--brass-dk); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+/* Variante */
+.var { margin-bottom: 24px; }
+.var:last-child { margin-bottom: 0; }
+.var-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+.var-n { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--brass); font-weight: 500; letter-spacing: 1px; }
+.var-t { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; flex: 1; }
+.var-canal { font-family: 'IBM Plex Mono', monospace; font-size: 10px; padding: 3px 8px; background: var(--sea); color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+.canal-wpp { background: #25d366; }
+.canal-lig { background: var(--coral); }
+.canal-email { background: var(--royal); }
+.msg { background: #f4ede0; border: 1px solid var(--line); padding: 16px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; margin: 10px 0 12px; }
+.msg .var-slot { background: rgba(184,146,59,.18); padding: 1px 4px; border-radius: 2px; color: var(--brass-dk); font-weight: 500; }
+.justif { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 13px; }
+.justif > div { padding: 10px 14px; background: rgba(44,95,111,.04); border-left: 2px solid var(--sea); }
+.justif b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--sea-dk); margin-bottom: 4px; }
+
+/* Script ligação */
+.script { background: var(--paper); border: 1px solid var(--line); padding: 22px 24px; margin-bottom: 24px; }
+.script-h { font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.script-h .badge { font-family: 'IBM Plex Mono', monospace; font-size: 10px; padding: 3px 8px; background: var(--coral); color: #fff; letter-spacing: 1px; text-transform: uppercase; }
+.script-step { margin-bottom: 14px; }
+.script-step:last-child { margin-bottom: 0; }
+.script-step .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--brass-dk); margin-bottom: 4px; }
+.script-step .txt { background: #f4ede0; padding: 10px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.55; }
+
+/* Regras de uso */
+.regras { background: var(--paper); border: 2px solid var(--ink); padding: 26px 28px; }
+.regras h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; margin-bottom: 14px; }
+.regras ol { padding-left: 20px; }
+.regras li { font-size: 14px; color: var(--ink2); margin-bottom: 8px; line-height: 1.55; }
+.regras li b { color: var(--ink); font-weight: 500; }
+
+/* Footer */
+.foot { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); display: flex; justify-content: space-between; }
+
+@media (max-width: 720px) {
+  body { padding: 40px 20px 80px; }
+  .hd h1 { font-size: 34px; }
+  .princ { grid-template-columns: 1fr; }
+  .justif { grid-template-columns: 1fr; }
+  .hd-meta { flex-wrap: wrap; gap: 10px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hd">
+  <div class="hd-meta">
+    <span>NIMBULUS · CS</span>
+    <span>DOC <b>TPL-001</b></span>
+    <span>VERSÃO <b>v1.0</b></span>
+    <span>25/06/2026</span>
+  </div>
+  <h1>Templates de contato — Customer Success</h1>
+  <p class="sub">Mensagens, scripts e cadências para a operação diária da carteira</p>
+</header>
+
+<!-- ESTRATÉGIA -->
+<section class="sec">
+  <div class="sec-num">01 · Estratégia</div>
+  <h2>O que estamos fazendo aqui</h2>
+  <p>Esse documento existe pra resolver um problema simples: o operador olha pro card no ClickUp e não sabe exatamente o que digitar. Templates resolvem isso. Mas template ruim é pior que nenhum — soa robótico, perde a confiança do cliente. Então cada mensagem aqui é construída sobre quatro princípios.</p>
+
+  <div class="princ">
+    <div class="princ-card">
+      <div class="n">01</div>
+      <div class="t">Pergunta antes de oferta</div>
+      <div class="d">Cliente B2B silenciado responde mais a "o que aconteceu" do que a "tenho promoção". Oferta no primeiro toque parece desespero.</div>
+    </div>
+    <div class="princ-card">
+      <div class="n">02</div>
+      <div class="t">Referência específica</div>
+      <div class="d">Citar o último pedido, o produto que ele compra, o nome dele. Mensagem genérica é ignorada. Personalização é o que diferencia CS de spam.</div>
+    </div>
+    <div class="princ-card">
+      <div class="n">03</div>
+      <div class="t">Espaço pra explicação</div>
+      <div class="d">Estaleiro tem ciclo de produção. Silêncio pode ser fôlego entre projetos, não problema com a Nimbulus. A mensagem precisa abrir essa porta sem assumir o pior.</div>
+    </div>
+    <div class="princ-card">
+      <div class="n">04</div>
+      <div class="t">Curto, técnico, direto</div>
+      <div class="d">Comprador de estaleiro é técnico. Mensagem com mais de 4 linhas geralmente não é lida. Foco no produto e na próxima ação, sem floreio emocional.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ATENÇÃO -->
+<section class="sec">
+  <div class="sec-num">02 · Templates</div>
+  <h2>Estado: Atenção</h2>
+
+  <div class="estado">
+    <div class="estado-h">
+      <span class="estado-tag tag-atencao">Atenção</span>
+      <h3>Diagnóstico leve</h3>
+      <span class="ritmo">1,5× a 3× o ritmo · WhatsApp</span>
+    </div>
+    <div class="estado-body">
+      <div class="estado-obj"><b>Objetivo</b>Identificar se é sazonalidade, problema operacional do cliente, ou sinal de churn iniciando. Sem pressão, sem oferta — apenas toque diagnóstico.</div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">A1</span>
+          <span class="var-t">Toque produto-específico</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, tudo bem? Aqui é o <span class="var-slot">[operador]</span> da Nimbulus.
+
+Vi que faz uns <span class="var-slot">[X]</span> dias desde o último pedido de <span class="var-slot">[família]</span> de vocês. Tá tudo certo aí? Algum projeto em andamento que vocês vão precisar repor estoque em breve?
+
+Qualquer coisa, é só falar.</div>
+        <div class="justif">
+          <div><b>Por quê</b>Referência específica ao produto que ele compra abre conversa técnica, não emocional. Pergunta direta sem cobrança.</div>
+          <div><b>Esperado</b>70% respondem em 24-48h. Os que respondem com "estamos parados", "tô fechando agora", ou "vou pedir semana que vem" — sinal claro de próxima ação.</div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">A2</span>
+          <span class="var-t">Toque suporte técnico</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, <span class="var-slot">[operador]</span> da Nimbulus aqui.
+
+Passando rapidinho pra saber se tá tudo certo com a linha <span class="var-slot">[família principal]</span> aí no estaleiro. Algum item parou de chegar bem, alguma dúvida técnica que apareceu?
+
+Se precisar de algo a gente resolve daqui.</div>
+        <div class="justif">
+          <div><b>Por quê</b>Reposicionamento: a Nimbulus não está só vendendo, está dando suporte. Convida a falar do produto sem perguntar quando vai comprar.</div>
+          <div><b>Esperado</b>Resposta menor (40-50%), mas qualifica melhor. Cliente que reclama de algo abre oportunidade de resgate. Cliente que diz "tá ok" sinaliza que o silêncio é interno deles.</div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">A3</span>
+          <span class="var-t">Toque sazonalidade</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, beleza?
+
+Tô fazendo a ronda da semana aqui e percebi que vocês ainda não fecharam pedido esse mês. Com a temporada chegando, vale conferir se o estoque de <span class="var-slot">[família principal]</span> tá no nível que vocês precisam.
+
+Te mando o que tem em pronta entrega se quiser dar uma olhada.</div>
+        <div class="justif">
+          <div><b>Por quê</b>Funciona melhor entre setembro e dezembro (pré-temporada). Cria urgência sem ser agressivo. Oferta de pronta entrega é gancho real.</div>
+          <div><b>Esperado</b>Em temporada, taxa de retorno mais alta — comprador planejado responde porque a urgência é real dele também.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRÍTICO -->
+<section class="sec">
+  <h2>Estado: Crítico</h2>
+
+  <div class="estado">
+    <div class="estado-h">
+      <span class="estado-tag tag-critico">Crítico</span>
+      <h3>Resgate ativo</h3>
+      <span class="ritmo">3× a 6× o ritmo · Ligação primeiro</span>
+    </div>
+    <div class="estado-body">
+      <div class="estado-obj"><b>Objetivo</b>Entender o que mudou e cravar próximo pedido com prazo concreto. Ligação primeiro porque WhatsApp já foi tentado na fase Atenção — se chegou aqui é porque mensagem não basta.</div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">C1</span>
+          <span class="var-t">Abordagem direta</span>
+          <span class="var-canal canal-lig">Ligação</span>
+        </div>
+<div class="msg">"Oi <span class="var-slot">[nome]</span>, é o <span class="var-slot">[operador]</span> da Nimbulus, tudo bem?
+
+Olha, tô te ligando porque a gente percebeu que faz uns <span class="var-slot">[X]</span> dias desde o último pedido de vocês — bem mais do que o ritmo normal aí. Aconteceu alguma coisa do nosso lado que a gente precise resolver, ou é coisa de produção interna mesmo?"</div>
+        <div class="justif">
+          <div><b>Por quê</b>Honestidade desarma. Em vez de fingir que é um "check-in casual", reconhece o tempo real e abre espaço pra crítica. Cliente respeita isso.</div>
+          <div><b>Esperado</b>3 cenários: (1) ele explica problema operacional interno — sem ação nossa; (2) ele cita problema com produto/atendimento — vira oportunidade de recuperação; (3) ele cita preço/concorrente — entra negociação.</div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">C2</span>
+          <span class="var-t">WhatsApp se não atender</span>
+          <span class="var-canal canal-wpp">Backup</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, é o <span class="var-slot">[operador]</span> da Nimbulus. Tentei te ligar agora e não consegui.
+
+Faz um tempo que não fechamos pedido com vocês e queria entender se tá tudo certo do nosso lado. Quando der pra trocar uma palavra, me chama por aqui ou me passa um horário melhor pra te ligar.</div>
+        <div class="justif">
+          <div><b>Por quê</b>Backup só após tentativa de ligação real. Não inicia a conversa por WhatsApp em Crítico porque o canal não passa o peso da situação.</div>
+          <div><b>Esperado</b>40% respondem em até 24h. Os que não respondem entram em uma 3ª tentativa em 3 dias antes de virar Churn.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHURN -->
+<section class="sec">
+  <h2>Estado: Churn</h2>
+
+  <div class="estado">
+    <div class="estado-h">
+      <span class="estado-tag tag-churn">Churn</span>
+      <h3>Autópsia + Reativação fria</h3>
+      <span class="ritmo">>6× o ritmo ou >365 dias · Uma tentativa diferenciada</span>
+    </div>
+    <div class="estado-body">
+      <div class="estado-obj"><b>Objetivo</b>Não é mais resgate do ritmo antigo — é nova venda pra um cliente que já saiu. Uma tentativa, proposta diferente, sem segunda chance dentro do mesmo trimestre.</div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">CH1</span>
+          <span class="var-t">Novidade técnica</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, sou o <span class="var-slot">[operador]</span> da Nimbulus.
+
+Faz tempo que a gente não conversa — desde <span class="var-slot">[mês/ano último pedido]</span> mais ou menos. Tô passando porque a gente atualizou a linha de <span class="var-slot">[família principal dele]</span> e queria que você desse uma olhada nas novidades antes de qualquer outra coisa.
+
+Te mando o catálogo atualizado?</div>
+        <div class="justif">
+          <div><b>Por quê</b>Não pergunta por que sumiu — assume. Foco no produto novo dá motivo legítimo pra reabrir conversa sem soar como cobrança. "Antes de qualquer outra coisa" sinaliza que ele ainda é cliente preferencial mentalmente.</div>
+          <div><b>Esperado</b>15-20% pedem o catálogo. Desses, 5-8% viram pedido em 60 dias. Os que ignoram entram em arquivo passivo.</div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">CH2</span>
+          <span class="var-t">Pesquisa honesta</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, aqui é o <span class="var-slot">[operador]</span> da Nimbulus.
+
+Olha, vou ser direto com você. A gente nota que vocês não compram com a gente faz um tempo e quero entender o que aconteceu — não pra te oferecer nada agora, só pra aprender.
+
+Foi preço, prazo, atendimento, produto, ou simplesmente o projeto mudou? Sua resposta franca ajuda bastante.</div>
+        <div class="justif">
+          <div><b>Por quê</b>Honestidade ativa reciprocidade. Cliente responde porque a pergunta é genuína e a ausência de pedido tira a defesa. Funciona para Churn de cliente importante (Platina/Ouro) que sumiu sem motivo claro.</div>
+          <div><b>Esperado</b>Taxa de resposta surpreendente (40-60%) porque não tem armadilha. Resposta é input de produto/operação, mesmo que não vire pedido imediato.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOM -->
+<section class="sec">
+  <h2>Estado: Bom</h2>
+
+  <div class="estado">
+    <div class="estado-h">
+      <span class="estado-tag tag-bom">Bom</span>
+      <h3>Manter vivo</h3>
+      <span class="ritmo">Dentro do ritmo · Toque trimestral</span>
+    </div>
+    <div class="estado-body">
+      <div class="estado-obj"><b>Objetivo</b>Manter presença sem incomodar. Cliente Bom está comprando — qualquer toque insistente vira ruído. O contato existe pra abrir cross-sell e atualizar contato.</div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">B1</span>
+          <span class="var-t">Cross-sell por mix</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, tudo bem?
+
+Reparei aqui que vocês compram bastante <span class="var-slot">[família forte]</span> com a gente, mas nunca pegaram <span class="var-slot">[família faltante]</span>. É opção de fornecedor diferente, ou simplesmente nunca veio à pauta?
+
+Se quiser conhecer, te mando ficha técnica e preço.</div>
+        <div class="justif">
+          <div><b>Por quê</b>Cliente Bom já confia na marca. A pergunta abre cross-sell sem soar promocional — vira consultoria. "Nunca veio à pauta" é uma porta que muitos compradores nem percebiam estar fechada.</div>
+          <div><b>Esperado</b>30-40% respondem positivamente. Taxa de conversão menor em valor, mas amplia mix e fideliza ainda mais.</div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">B2</span>
+          <span class="var-t">Touchpoint sem motivo</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, <span class="var-slot">[operador]</span> da Nimbulus passando rapidamente.
+
+Sem urgência nem nada, só queria saber como tá indo aí, se a linha <span class="var-slot">[família principal]</span> tá rodando bem. Qualquer dúvida ou ajuste que precisar, é só chamar.
+
+Abraço.</div>
+        <div class="justif">
+          <div><b>Por quê</b>Mostra presença sem cobrar nada. Funciona como "tô aqui se precisar". Trimestral, no máximo — se vira mensal, vira ruído.</div>
+          <div><b>Esperado</b>Resposta curta (10-20%) mas memória ativa. Acumula crédito relacional pra quando precisar pedir algo (referência, indicação, ajuste de preço).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONBOARDING -->
+<section class="sec">
+  <h2>Estado: Onboarding</h2>
+
+  <div class="estado">
+    <div class="estado-h">
+      <span class="estado-tag tag-onboard">Onboarding</span>
+      <h3>Confirmar fit</h3>
+      <span class="ritmo">Primeiros 90 dias · Ativo</span>
+    </div>
+    <div class="estado-body">
+      <div class="estado-obj"><b>Objetivo</b>Garantir que o cliente novo entenda o que a Nimbulus oferece além do primeiro pedido, e que a gente entenda quem é o decisor, qual o uso, quando ele precisa.</div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">O1</span>
+          <span class="var-t">Apresentação pós-1º pedido</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, prazer! Sou o <span class="var-slot">[operador]</span>, responsável pelo atendimento de vocês na Nimbulus.
+
+Vi que vocês fizeram o primeiro pedido aqui, valeu pela confiança. Pra eu te atender melhor, três perguntas rápidas:
+
+1. Esse pedido é pra um projeto específico ou estoque geral?
+2. Qual o canal que prefere — WhatsApp, e-mail, ou ligação?
+3. Tem alguém mais no time que toca compra junto com você?
+
+Pode responder na ordem que preferir.</div>
+        <div class="justif">
+          <div><b>Por quê</b>Captura informação crítica sem questionário formal. Numerar facilita resposta. Posiciona a Nimbulus como atendimento humano, não fornecedor cego.</div>
+          <div><b>Esperado</b>80%+ respondem. As respostas alimentam os custom fields do card (canal preferido, decisor secundário, contexto de uso) e abrem futuras conversas.</div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="var-h">
+          <span class="var-n">O2</span>
+          <span class="var-t">Check 30 dias</span>
+          <span class="var-canal canal-wpp">WhatsApp</span>
+        </div>
+<div class="msg">Oi <span class="var-slot">[nome]</span>, <span class="var-slot">[operador]</span> aqui.
+
+Já faz uns 30 dias que vocês receberam o primeiro pedido. Como tá indo? Os produtos chegaram bem, instalação ok, alguma coisa que valeria ajustar do nosso lado?
+
+Sua resposta agora ajuda a gente acertar mais nos próximos.</div>
+        <div class="justif">
+          <div><b>Por quê</b>30 dias é janela ideal — produto já foi usado, frustração ainda é recente o suficiente pra ser comentada. Cliente novo aprecia que alguém perguntou.</div>
+          <div><b>Esperado</b>50-70% respondem. Resposta negativa nessa fase salva o cliente — resposta positiva vira referência que pode ser pedida em 6 meses.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT DE LIGAÇÃO -->
+<section class="sec">
+  <div class="sec-num">03 · Scripts</div>
+  <h2>Roteiro de ligação — Crítico</h2>
+  <p>Ligação não é mensagem lida em voz alta. A estrutura abaixo é roteiro de abertura, sustentação e fechamento — pra que nenhuma chamada termine sem definir próximo passo.</p>
+
+  <div class="script">
+    <div class="script-h">Abertura <span class="badge">15s</span></div>
+    <div class="script-step">
+      <div class="lbl">Identifique-se</div>
+      <div class="txt">"Oi [nome], é o [operador] da Nimbulus, tudo bem? Você tem 2 minutos?"</div>
+    </div>
+    <div class="script-step">
+      <div class="lbl">Se ele disser que não tem tempo</div>
+      <div class="txt">"Tranquilo, qual o melhor horário pra eu te ligar hoje ou amanhã?"</div>
+    </div>
+  </div>
+
+  <div class="script">
+    <div class="script-h">Sustentação <span class="badge">60-90s</span></div>
+    <div class="script-step">
+      <div class="lbl">Conte por que está ligando — sem rodeios</div>
+      <div class="txt">"Olha, tô te ligando porque a gente percebeu que faz [X] dias desde o último pedido — bem mais do que o ritmo normal de vocês. Aconteceu alguma coisa do nosso lado, ou é movimento interno aí?"</div>
+    </div>
+    <div class="script-step">
+      <div class="lbl">Se ele citar problema interno (produção parada, projeto adiado)</div>
+      <div class="txt">"Entendi. Quando você projeta voltar a precisar de [família]? Pra eu já reservar aqui o que vocês costumam pegar."</div>
+    </div>
+    <div class="script-step">
+      <div class="lbl">Se ele citar problema com a Nimbulus (atendimento, prazo, produto)</div>
+      <div class="txt">"Esse feedback é importante, obrigado por falar. Deixa eu entender melhor: foi [item específico]? O que a gente precisaria mudar pra você considerar voltar a pedir?"</div>
+    </div>
+    <div class="script-step">
+      <div class="lbl">Se ele citar concorrente ou preço</div>
+      <div class="txt">"Faz sentido vocês buscarem alternativa. Posso te perguntar uma coisa direta? Se a gente conseguir [ajustar prazo / ajustar preço / oferecer X], faz sentido a gente conversar sobre um próximo pedido?"</div>
+    </div>
+  </div>
+
+  <div class="script">
+    <div class="script-h">Fechamento <span class="badge">15s</span></div>
+    <div class="script-step">
+      <div class="lbl">Crave próximo passo concreto</div>
+      <div class="txt">"Então fica combinado: [próxima ação com data]. Te mando um WhatsApp de confirmação ainda hoje. Valeu pelo tempo, [nome]."</div>
+    </div>
+    <div class="script-step">
+      <div class="lbl">Nunca termine sem isso</div>
+      <div class="txt">Nunca: "qualquer coisa me chama". Sempre: data específica, ação específica, quem faz o quê.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REGRAS DE USO -->
+<section class="sec">
+  <div class="sec-num">04 · Operação</div>
+  <h2>Como o operador usa</h2>
+
+  <div class="regras">
+    <h3>Cinco regras invioláveis</h3>
+    <ol>
+      <li><b>Sempre personalize antes de enviar.</b> Substitua TODOS os slots [nome], [família], [X dias], [operador]. Mensagem com slot esquecido queima a confiança em 100% dos casos.</li>
+      <li><b>Não repita a mesma variante no mesmo cliente.</b> Se já usou A1 num cliente, próximo toque dele é A2 ou A3. O operador anota qual usou no campo "Resultado da abordagem".</li>
+      <li><b>Cliente que respondeu sai do template e entra na conversa.</b> Template é abertura, não fluxo. Respondeu, vira humano. Continua a conversa pelo histórico real, não pelo próximo template.</li>
+      <li><b>Não dispare em horário ruim.</b> WhatsApp comercial: 9h às 11h e 14h às 17h, segunda a sexta. Sexta depois das 16h e segunda antes das 9h são desperdício.</li>
+      <li><b>Toda mensagem enviada vira subtarefa fechada no card.</b> Nome da subtarefa: "WhatsApp [data] — [variante usada] — [resultado curto]". Sem isso, perde-se o rastro e a cadência quebra.</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>NIMBULUS · CS · Templates v1.0 · 25/06/2026</span>
+  <span>Sparring: Mayk Rico · Claude</span>
+</footer>
+
+</div>
+</body>
+</html>
